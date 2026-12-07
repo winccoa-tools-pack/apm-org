@@ -24,6 +24,18 @@ From the `winccoa-tools-pack/.github` repository:
 .github/scripts/approve-dependabot-prs.ps1 -Approve -Repo vscode-winccoa-scriptactions
 ```
 
+## Repository Style-Fix Automation
+
+Use `.github/scripts/fix-develop-style.ps1` to create cleanup PRs against `develop`:
+
+```powershell
+.github/scripts/fix-develop-style.ps1 -DryRun
+.github/scripts/fix-develop-style.ps1 -Apply
+.github/scripts/fix-develop-style.ps1 -Apply -Repo npm-winccoa-ascii,vscode-winccoa-scriptactions
+```
+
+The script prefers `npm run style-fix`, then repository-specific lint/format fix scripts. Repositories without a supported style-fix command are skipped. Each PR receives `merge-in-3-days-without-review`; the script never merges a PR.
+
 ## Triage Rules
 
 1. Start with `-Failed` to show open PRs with failed checks.
